@@ -108,6 +108,11 @@
           imports = [ ./nix/hm-module.nix ];
           programs.jix.package = lib.mkDefault (mkJix pkgs);
         };
+
+      deploymentModule = {
+        key = "jix-deployment-module";
+        imports = [ ./nix/deployment-module.nix ];
+      };
     in
     flake-utils.lib.eachDefaultSystem
       (system:
@@ -142,6 +147,11 @@
       nixosModules = {
         jix = nixosModule;
         default = nixosModule;
+        deployment = deploymentModule;
+      };
+
+      darwinModules = {
+        deployment = deploymentModule;
       };
 
       homeManagerModules = {
